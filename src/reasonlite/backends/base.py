@@ -1,0 +1,9 @@
+
+from __future__ import annotations
+from typing import List, Optional, Dict, Any, Protocol
+
+class TextGenRunner(Protocol):
+    def generate(self, prompts: List[str], max_new_tokens: int = 64, temperature: float = 0.7, top_p: float = 1.0, do_sample: bool = True) -> List[str]: ...
+    def generate_n(self, prompts: List[str], n: int, max_new_tokens: int = 64, temperature: float = 0.7, top_p: float = 1.0) -> List[List[str]]: ...
+
+class BackendUnavailable(RuntimeError): ...
