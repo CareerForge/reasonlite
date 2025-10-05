@@ -1,0 +1,75 @@
+
+# ReasonLite experiment config (YAML)
+name: "exp_reasonlite_demo"
+runs_dir: "./runs/exp_reasonlite_demo"
+seed: 123
+
+recipe: "math_slm"
+
+# --- Policy & licensing (defaults are safe) ---
+policy_allow_store_traces: true
+policy_allow_emit_traces: true
+policy_allow_eval_with_traces: true
+policy_redact_in_exports: false
+policy_license_mode: "strict"
+project_license: "Apache-2.0"
+dataset_licenses: ["GSM8K: MIT", "HotpotQA: CC BY-SA 4.0"]
+policy_allowed_trace_sources: "synthetic,human"
+
+# Student backend
+student_backend: "hf"
+student_model: "sshleifer/tiny-gpt2"
+student_dtype: "auto"
+student_device: null
+student_max_new_tokens: 64
+student_temperature: 0.7
+
+# Distillation & loss
+mode: "mixed"
+cache_traces: true
+temperature: 0.7
+n_traces: 3
+trace_mask_stopwords: true
+length_penalty_lambda: 0.0
+
+n_train: 128
+n_eval: 64
+
+# Compression
+compressor: "prune"
+max_steps: 1
+max_chars: 120
+latent_size: 8
+
+# Program-aided distillation
+enable_pad: true
+pad_use_sympy: true
+pad_use_python: true
+solver_aux_weight: 0.2
+
+# Self-consistency & contrastive
+consistency_k: 3
+contrastive_weight: 0.1
+contrastive_temp: 0.5
+num_negatives: 8
+
+# Probes & verifiers
+probe_aux_weight: 0.0
+probe_list: "carry_borrow,op_alignment,redundancy"
+verifier_aux_weight: 0.0
+verifier_list: "equation,trace_math_consistency"
+
+# Curriculum
+curriculum_mode: "none"
+curriculum_stages: 3
+curriculum_frac_per_stage: null
+curriculum_shuffle_within: true
+
+# Trace budget
+tb_tokenizer: "simple"
+tb_per_sample_max: 128
+tb_batch_max: 4096
+tb_run_max: 200000
+tb_token_rate_per_1k: 0.0
+tb_strategy: "truncate"
+tb_apply_to_eval: false

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reasonlite"
+version = "0.1.0"
+description = "ReasonLite: Reasoning Evaluation & Distillation Library"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "Your Name", email = "you@example.com"}]
+license = {text = "MIT"}
+dependencies = [
+    "torch>=2.2.0",
+    "transformers>=4.41.0",
+    "datasets>=2.18.0",
+    "pydantic>=2.6.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "sympy>=1.12",
+    # Optional (install as needed)
+    # "z3-solver>=4.12.2.0",
+    # "streamlit>=1.33.0",
+    # "wandb>=0.17.0",
+    # "lighteval>=0.8.0",
+    # "lm-eval>=0.4.2",
+]
+
+[project.scripts]
+reasonlite = "reasonlite.cli:app"
+
+[project.optional-dependencies]
+eval = ["lm-eval>=0.4.2", "lighteval>=0.8.0"]
