@@ -1,4 +1,4 @@
-# ReasonLite (skeleton)
+# ReasonLite
 
 A minimal, working skeleton for **ReasonLite: Reasoning Evaluation & Distillation Library**.
 
